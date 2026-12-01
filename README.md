@@ -7,7 +7,7 @@ independent oracle, avalanche properties, and iai-gated benches.
 | Crate | Purpose |
 |-------|---------|
 | `hash-fast` | FxHash-family hasher (`Hasher` impl + standalone `hash64`), for HashMap keys and dedup tables |
-| `hash-roll` | Gear rolling-window fingerprint with seeded tables, for content-defined chunk boundaries |
+| `hash-gear` | Gear rolling-window fingerprint with seeded tables, for content-defined chunk boundaries |
 
 Non-cryptographic by design: no collision-resistance claims. Security-
 adjacent uses go through tokenkit/salting.

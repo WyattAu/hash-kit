@@ -88,9 +88,13 @@ fn avalanche_spread() {
             total_flips += out.count_ones() as usize;
         }
     }
-    let cases = 16 * 8;
-    #[allow(clippy::cast_precision_loss)] // statistical tolerance is 20%
-    let ratio = total_flips as f64 / f64::from(cases as u32 * 64);
+    let cases: u32 = 16 * 8;
+    #[allow(
+        clippy::cast_precision_loss,      // statistical tolerance is 20%
+        clippy::cast_possible_truncation, // total_flips <= 8192 fits u32
+        clippy::cast_sign_loss            // flip count is non-negative
+    )]
+    let ratio = total_flips as f64 / f64::from(cases * 64);
     assert!(
         (0.40..=0.60).contains(&ratio),
         "avalanche ratio {ratio} outside [0.40, 0.60]"

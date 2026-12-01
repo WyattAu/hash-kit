@@ -8,8 +8,8 @@
 // provably in range); the crate lints stay strict on the lib target.
 #![allow(clippy::indexing_slicing, clippy::cast_possible_truncation)]
 
-use hash_roll::oracle::naive_window_fp;
-use hash_roll::{GearHash, GearTable, DEFAULT_SEED};
+use hash_gear::oracle::naive_window_fp;
+use hash_gear::{GearHash, GearTable, DEFAULT_SEED};
 
 fn rng_bytes(seed: u64, len: usize) -> Vec<u8> {
     let mut s = seed | 1;

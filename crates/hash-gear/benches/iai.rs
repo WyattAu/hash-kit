@@ -1,7 +1,8 @@
 //! Deterministic counter benchmarks (ADR-0022).
 #![allow(missing_docs)]
+#![allow(clippy::cast_possible_truncation)] // fixture bytes are (i*13) % 256
 
-use hash_roll::{GearHash, GearTable};
+use hash_gear::{GearHash, GearTable};
 use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
 
 fn stream() -> Vec<u8> {

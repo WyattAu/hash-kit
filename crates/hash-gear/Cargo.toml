@@ -1,5 +1,5 @@
 [package]
-name = "hash-roll"
+name = "hash-gear"
 description = "Gear rolling-window fingerprint with seeded tables, for content-defined chunk boundaries; no_std, oracle-verified, locality-tested"
 version.workspace = true
 edition.workspace = true

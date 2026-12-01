@@ -1,5 +1,6 @@
 //! Deterministic counter benchmarks (ADR-0022).
 #![allow(missing_docs)]
+#![allow(clippy::indexing_slicing)] // fixture slicing is bound (4096 >= 64)
 
 use hash_fast::hash64;
 use iai_callgrind::{black_box, library_benchmark, library_benchmark_group, main};
