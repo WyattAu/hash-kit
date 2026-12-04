@@ -47,4 +47,8 @@ jobs:
         with:
           kani-version: "0.67.0"
           command: "cargo-kani"
-          args: "--workspace --all-features"
+          # Mirrors crates/*/REQUIREMENTS.md local evidence (kani 0.67.0):
+          # default features only. --all-features expands the z3-solver
+          # harness surface until kani 0.67's output parser crashes
+          # (cbmc_output_parser.rs: unknown variant `ERROR`).
+          args: "--workspace"
