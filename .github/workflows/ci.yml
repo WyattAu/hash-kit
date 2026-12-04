@@ -42,14 +42,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      # Kani bundles cadical/kissat/minisat but NOT z3 (model-checking/kani#4519):
+      # harnesses pinning #[kani::solver(z3)] silently emit CBMC ERROR results
+      # without it, which kani 0.67's output parser panics on. Install the
+      # pinned upstream build that matches the runner's glibc (5.4.1; the
+      # local evidence used 5.4.2, whose release only ships glibc-2.43).
+      - name: install z3
+        run: |
+          curl -sSL --retry 3 -o /tmp/z3.zip \
+            https://github.com/Z3Prover/z3/releases/download/z3-5.4.1/z3-5.4.1-x64-glibc-2.39.zip
+          echo "b548bac48ef2452b4e09ea2945cf4b011d5f43fcf39e4799df268ee7e0769d85  /tmp/z3.zip" | sha256sum --check --strict
+          unzip -q /tmp/z3.zip -d /tmp/z3
+          sudo install -m755 /tmp/z3/z3-5.4.1-x64-glibc-2.39/bin/z3 /usr/local/bin/z3
+          sudo install -m755 /tmp/z3/z3-5.4.1-x64-glibc-2.39/bin/libz3.so /usr/local/lib/libz3.so
+          sudo ldconfig
+          z3 --version
       - name: cargo kani
         uses: model-checking/kani-github-action@69d357bade1eb7b32bc3fc3d5c3d173c5bfa5237  # v1
         with:
           kani-version: "0.67.0"
           command: "cargo-kani"
-          # Mirrors crates/*/REQUIREMENTS.md local evidence (kani 0.67.0):
-          # default features only. --jobs 1 serializes harnesses so the
-          # large z3 proofs fit the 7GB hosted runner (concurrent workers
-          # OOM z3 -> CBMC emits an ERROR result -> kani 0.67's output
-          # parser panics on the unknown variant).
-          args: "--workspace --jobs 1"
+          # Mirrors crates/*/REQUIREMENTS.md local evidence (kani 0.67.0,
+          # z3 solver per harness attribute): default features only.
+          args: "--workspace"
