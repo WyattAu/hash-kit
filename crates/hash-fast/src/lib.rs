@@ -151,3 +151,6 @@ impl core::hash::BuildHasher for FastHashBuilder {
         FastHasher::new()
     }
 }
+
+#[cfg(kani)]
+mod verify;
