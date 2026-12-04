@@ -48,7 +48,8 @@ jobs:
           kani-version: "0.67.0"
           command: "cargo-kani"
           # Mirrors crates/*/REQUIREMENTS.md local evidence (kani 0.67.0):
-          # default features only. --all-features expands the z3-solver
-          # harness surface until kani 0.67's output parser crashes
-          # (cbmc_output_parser.rs: unknown variant `ERROR`).
-          args: "--workspace"
+          # default features only. --jobs 1 serializes harnesses so the
+          # large z3 proofs fit the 7GB hosted runner (concurrent workers
+          # OOM z3 -> CBMC emits an ERROR result -> kani 0.67's output
+          # parser panics on the unknown variant).
+          args: "--workspace --jobs 1"
