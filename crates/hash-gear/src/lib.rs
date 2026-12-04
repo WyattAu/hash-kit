@@ -134,3 +134,6 @@ impl GearHash {
         self.pushed = 0;
     }
 }
+
+#[cfg(kani)]
+mod verify;
