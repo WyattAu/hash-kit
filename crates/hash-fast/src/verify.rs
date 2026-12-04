@@ -41,7 +41,7 @@
 use core::hash::Hasher;
 
 use crate::oracle::naive_hash64;
-use crate::{FastHasher, hash64};
+use crate::{hash64, FastHasher};
 
 /// P1 (odd mid-chunk offsets): 32 symbolic bytes, four writes split
 /// at 7/15/23 — every flush happens away from the 8-byte chunk
