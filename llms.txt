@@ -1,0 +1,15 @@
+# hash-kit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [hash-fast](https://docs.rs/hash-fast): v?, 
+- [hash-gear](https://docs.rs/hash-gear): v?, 
+
+## Docs
+
+- [hash-kit site](https://hash-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/hash-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
