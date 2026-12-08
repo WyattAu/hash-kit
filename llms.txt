@@ -1,11 +1,11 @@
 # hash-kit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Fast non-cryptographic hashing: the FxHash-family Hasher for maps and dedup tables, no_std, oracle-verified, avalanche-tested. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [hash-fast](https://docs.rs/hash-fast): v?, 
-- [hash-gear](https://docs.rs/hash-gear): v?, 
+- [hash-fast](https://docs.rs/hash-fast): v0.1.0, Fast non-cryptographic hashing: the FxHash-family Hasher for maps and dedup tables, no_std, oracle-verified, avalanche-tested
+- [hash-gear](https://docs.rs/hash-gear): v0.1.0, Gear rolling-window fingerprint with seeded tables, for content-defined chunk boundaries; no_std, oracle-verified, locality-tested
 
 ## Docs
 
