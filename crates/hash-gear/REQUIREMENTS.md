@@ -61,3 +61,13 @@ over a concrete table that z3 discharges in seconds; a Lean statement
 would restate the Gear recurrence `fp' = (fp << 1) + table[byte]`.
 Claim it only if a cross-crate theorem (e.g. chunk-boundary
 composition with `hash-fast` bucketing downstream) ever needs it.
+
+## Measurement tier
+
+| Crate | Tier | Why | MS items N/A |
+|---|---|---|---|
+| hash-gear | T2 | Rolling fingerprint for content-defined chunking; parser-side math | MS-6 (no service or deployment to attach percentile budgets to), MS-7 (not distributed as a binary), MS-12 (no telemetry or sampling estimators) |
+
+All items not listed N/A apply at the T2 column of the measurement
+standard (MS-1 is this declaration; gating where the column marks G,
+advisory where it marks A).
