@@ -21,3 +21,7 @@ tier = "L0" # zero estate deps: leaf position
 
 [package.metadata.notes]
 hot-path = "no panics, no allocation, no syscalls, no_std"
+
+[[bench]]
+name = "iai"
+harness = false
